@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>India-Japan Strategic Partnership: An Interactive Deep Dive</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals (Off-White, Deep Navy, Muted Terracotta, Calm Blue) -->
+    <!-- Application Structure Plan: A thematic, dashboard-style single-page application. The structure uses a sticky top navigation bar for quick access to six distinct, interactive sections, each dedicated to one of the core agreements. This non-linear, hub-and-spoke design was chosen over a simple vertical scroll to empower users to explore topics based on their interest, enhancing engagement and comprehension. Key data points are transformed into interactive charts and conceptual diagrams to make complex information digestible at a glance, facilitating a more intuitive user flow than reading a dense report. -->
+    <!-- Visualization & Content Choices: 
+        1. Investment Data -> Goal: Compare -> Viz: Interactive Bar Chart (Chart.js) -> Interaction: Hover tooltips -> Justification: Visually dramatizes the $23B FDI gap, making the core economic driver immediately apparent.
+        2. Geotech Alliance -> Goal: Organize -> Viz: HTML/CSS Tabbed Interface & Diagram -> Interaction: Click to switch tabs -> Justification: Breaks down the complex 3-layer strategy (Minerals, Semis, AI) into focused, manageable chunks, preventing information overload.
+        3. LUPEX Mission -> Goal: Organize -> Viz: HTML/CSS Diagram -> Interaction: Static -> Justification: Clearly illustrates the ISRO/JAXA division of labor, which is a key relational aspect of the partnership.
+        4. Green Energy Investment -> Goal: Inform/Engage -> Viz: Dynamic JS Counter -> Interaction: Animates on scroll -> Justification: Creates a visually impactful moment for the key investment figure, making it more memorable.
+        5. Human Exchange -> Goal: Show Proportion -> Viz: Interactive Donut Chart (Chart.js) -> Interaction: Hover tooltips -> Justification: Effectively contextualizes the 50,000 skilled workers within the larger 500,000 exchange target.
+        6. Strategic Synthesis -> Goal: Show Relationship -> Viz: HTML/CSS Diagram -> Interaction: Static -> Justification: Uses a powerful visual metaphor (engine for the Quad) to summarize the core geopolitical implication.
+        All choices adhere to the NO SVG/Mermaid constraint. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8;
+            color: #1A2B42;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            position: relative;
+            padding-bottom: 4px;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: #E8795F;
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+        .card {
+            background-color: #FFFFFF;
+            border: 1px solid #EAE6E1;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+        .tab-btn.active {
+            background-color: #3B5998;
+            color: #FFFFFF;
+            border-color: #3B5998;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 40vh;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-lg sticky top-0 z-50 border-b border-gray-200">
+        <nav class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <a href="#" class="text-xl font-bold text-[#1A2B42]">India-Japan Partnership</a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <audio controls>
+                        <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav">
+                        Your browser does not support the audio element.
+                    </audio>
+                    <a href="#economy" class="nav-link text-gray-700 hover:text-[#E8795F] font-medium">Economy</a>
+                    <a href="#tech" class="nav-link text-gray-700 hover:text-[#E8795F] font-medium">Technology</a>
+                    <a href="#security" class="nav-link text-gray-700 hover:text-[#E8795F] font-medium">Security & Space</a>
+                    <a href="#green" class="nav-link text-gray-700 hover:text-[#E8795F] font-medium">Green Energy</a>
+                    <a href="#human" class="nav-link text-gray-700 hover:text-[#E8795F] font-medium">Human Capital</a>
+                    <a href="#strategy" class="nav-link text-gray-700 hover:text-[#E8795F] font-medium">Strategy</a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+        <section class="text-center mb-20">
+            <h1 class="text-4xl md:text-6xl font-bold mb-4 tracking-tight">From Yen to the Moon</h1>
+            <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">An interactive deep dive into the six landmark agreements shaping the future of the India-Japan Special Strategic and Global Partnership.</p>
+        </section>
+
+        <div class="space-y-24">
+            <section id="economy" class="scroll-mt-24">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">1. The New Economic Blueprint</h2>
+                    <p class="text-lg text-gray-600 mt-2">A ¥10 trillion vision to build a deeply integrated and resilient industrial ecosystem.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div class="card p-8 rounded-xl">
+                        <h3 class="text-2xl font-semibold mb-4">A Decade of Investment</h3>
+                        <div class="text-6xl font-bold text-[#3B5998] mb-4" data-target="10">0</div>
+                        <p class="text-2xl font-medium mb-6">Trillion Yen Target</p>
+                        <p class="text-gray-600">This ambitious target doubles the previous goal, signaling immense confidence. The focus shifts to co-investing in a self-sufficient industrial ecosystem within India, with special attention on empowering Small and Medium Enterprises (SMEs) and startups to build industrial depth and integrate into global supply chains.</p>
+                    </div>
+                    <div class="card p-8 rounded-xl">
+                        <h3 class="text-2xl font-semibold mb-4 text-center">The $23 Billion FDI Gap</h3>
+                        <p class="text-gray-600 mb-4 text-center">Visualizing the historical divergence in Japanese Foreign Direct Investment between India and ASEAN, which the new economic blueprint aims to address.</p>
+                        <div class="chart-container">
+                            <canvas id="fdiChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="tech" class="scroll-mt-24">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">2. Forging the 'Geotech' Alliance</h2>
+                    <p class="text-lg text-gray-600 mt-2">An integrated strategy to build a resilient, democratic, and trustworthy technology stack.</p>
+                </div>
+                <div class="card p-8 rounded-xl">
+                    <div class="flex justify-center mb-8 space-x-2 md:space-x-4">
+                        <button class="tab-btn active text-sm md:text-base font-medium py-2 px-4 rounded-full border-2 border-gray-300" onclick="switchTab('minerals')">⛏️ Critical Minerals</button>
+                        <button class="tab-btn text-sm md:text-base font-medium py-2 px-4 rounded-full border-2 border-gray-300" onclick="switchTab('semiconductors')">칩 Semiconductors</button>
+                        <button class="tab-btn text-sm md:text-base font-medium py-2 px-4 rounded-full border-2 border-gray-300" onclick="switchTab('ai')">🤖 Artificial Intelligence</button>
+                    </div>
+                    <div id="mineralsContent" class="tab-content">
+                        <div class="grid md:grid-cols-3 gap-8 items-center">
+                            <div class="md:col-span-1 text-center">
+                                <div class="p-4 bg-[#FDFBF8] rounded-lg">
+                                    <div class="text-lg font-semibold">Foundation</div>
+                                    <div class="text-3xl font-bold my-2">Resources</div>
+                                    <div class="w-full h-2 bg-[#E8795F] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <h4 class="text-xl font-semibold mb-2">Securing the Foundation</h4>
+                                <p class="text-gray-600">To counter the weaponization of resources, this alliance focuses on joint mining, processing, and stockpiling of critical minerals and rare earth elements (REEs). It leverages Japan's world-leading "urban mining" (recycling) technology and India's vast untapped geological reserves (6.3% of global REEs) to create a stable, non-Chinese supply chain.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="semiconductorsContent" class="tab-content hidden">
+                        <div class="grid md:grid-cols-3 gap-8 items-center">
+                            <div class="md:col-span-1 text-center">
+                                <div class="p-4 bg-[#FDFBF8] rounded-lg">
+                                    <div class="text-lg font-semibold">Core</div>
+                                    <div class="text-3xl font-bold my-2">Hardware</div>
+                                    <div class="w-full h-2 bg-[#3B5998] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <h4 class="text-xl font-semibold mb-2">Building the Core Hardware</h4>
+                                <p class="text-gray-600">The partnership marries Japan's dominance in essential upstream materials and manufacturing equipment with India's vibrant design ecosystem and large market. The strategy involves shifting "legacy" chip production to India, helping it achieve self-reliance while allowing Japan to compete against low-cost alternatives and secure its supply chain.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="aiContent" class="tab-content hidden">
+                        <div class="grid md:grid-cols-3 gap-8 items-center">
+                            <div class="md:col-span-1 text-center">
+                                <div class="p-4 bg-[#FDFBF8] rounded-lg">
+                                    <div class="text-lg font-semibold">Apex</div>
+                                    <div class="text-3xl font-bold my-2">Intelligence</div>
+                                    <div class="w-full h-2 bg-[#4A90E2] rounded-full"></div>
+                                </div>
+                            </div>
+                            <div class="md:col-span-2">
+                                <h4 class="text-xl font-semibold mb-2">Developing Trusted Intelligence</h4>
+                                <p class="text-gray-600">The Japan-India AI Initiative (JAI) aims to foster an "innovative and trusted AI ecosystem" as a democratic alternative to state-controlled models. It combines Japan's advanced R&D with India's massive talent pool, vast datasets, and government compute infrastructure (AIRAWAT) to collaborate on Large Language Models and AI governance.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="security" class="scroll-mt-24">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">3. From Oceans to Stars</h2>
+                    <p class="text-lg text-gray-600 mt-2">Deepening security cooperation on Earth and embarking on a joint leap for lunar exploration.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12">
+                    <div class="card p-8 rounded-xl">
+                        <h3 class="text-2xl font-semibold mb-4">A New Era in Defense</h3>
+                        <p class="text-gray-600 mb-6">Driven by shared concerns over regional instability, the new Joint Declaration on Security Cooperation elevates the partnership. A key innovation is the first-ever institutionalized dialogue between the National Security Advisers (NSAs) of both countries, creating a high-level channel for integrated strategic planning for the Indo-Pacific.</p>
+                    </div>
+                    <div class="card p-8 rounded-xl">
+                        <h3 class="text-2xl font-semibold mb-4">Chandrayaan-5 (LUPEX) Mission</h3>
+                        <p class="text-gray-600 mb-6">A flagship mission to explore the Moon's south pole for water ice, a critical resource for future space economies. The collaboration showcases a clear division of high-tech responsibilities.</p>
+                        <div class="flex justify-around items-center text-center">
+                            <div>
+                                <div class="text-5xl">🇯🇵</div>
+                                <div class="font-bold mt-2">JAXA</div>
+                                <div class="text-gray-600">H3 Launcher<br>& Lunar Rover</div>
+                            </div>
+                            <div class="text-2xl font-bold text-gray-400">+</div>
+                            <div>
+                                <div class="text-5xl">🇮🇳</div>
+                                <div class="font-bold mt-2">ISRO</div>
+                                <div class="text-gray-600">Lander Module</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="green" class="scroll-mt-24">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">4. Powering the Future</h2>
+                    <p class="text-lg text-gray-600 mt-2">A "Green Strategic Alliance" integrating finance, technology, and manufacturing for energy security.</p>
+                </div>
+                 <div class="grid md:grid-cols-3 gap-8">
+                    <div class="card p-6 rounded-xl text-center">
+                        <h4 class="font-semibold text-xl mb-2">Joint Crediting Mechanism</h4>
+                        <p class="text-gray-600 text-sm">A bilateral carbon market where Japanese firms invest in green tech in India, with emission reduction credits shared to help both nations meet climate goals.</p>
+                    </div>
+                    <div class="card p-6 rounded-xl text-center">
+                        <h4 class="font-semibold text-xl mb-2">Sustainable Fuel Initiative</h4>
+                        <p class="text-gray-600 text-sm">A flagship project includes a <span class="font-bold text-[#E8795F]">$408 million</span> investment in a bamboo-to-biofuel refinery in Assam, turning agricultural residue into a strategic asset.</p>
+                    </div>
+                    <div class="card p-6 rounded-xl text-center">
+                        <h4 class="font-semibold text-xl mb-2">Battery Supply Chain</h4>
+                        <p class="text-gray-600 text-sm">A strategic partnership to develop a "reliable, democratic alternative to China" for EV batteries, magnets, and critical minerals, building a resilient green supply chain.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="human" class="scroll-mt-24">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">5. The Human Element</h2>
+                    <p class="text-lg text-gray-600 mt-2">Building a bridge of talent to address demographic challenges and foster deep integration.</p>
+                </div>
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                     <div class="card p-8 rounded-xl">
+                        <h3 class="text-2xl font-semibold mb-4 text-center">5-Year Exchange Target</h3>
+                        <p class="text-gray-600 mb-4 text-center">The plan aims for a massive two-way exchange, with a strategic focus on moving skilled Indian professionals to address Japan's acute manpower shortages.</p>
+                        <div class="chart-container h-64 md:h-80">
+                            <canvas id="hrChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="card p-8 rounded-xl">
+                        <h3 class="text-2xl font-semibold mb-4">A Multi-Layered Framework</h3>
+                        <p class="text-gray-600">This is more than a labor scheme; it's a long-term investment in "social interoperability." The initiative includes:</p>
+                        <ul class="list-disc list-inside space-y-2 mt-4 text-gray-700">
+                            <li>Recruitment missions for <strong>high-skilled professionals</strong> in AI and semiconductors.</li>
+                            <li>Expanded scholarships and internships for <strong>students and researchers</strong>.</li>
+                            <li>Streamlined pathways for <strong>skilled workers</strong> through new test centers in India.</li>
+                            <li>Joint programs to create a <strong>"Japan-ready" workforce</strong> within India.</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="strategy" class="scroll-mt-24">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl font-bold">6. Strategic Synthesis</h2>
+                    <p class="text-lg text-gray-600 mt-2">How these six pillars construct a comprehensive alliance for the 21st century.</p>
+                </div>
+                <div class="card p-8 rounded-xl">
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <h3 class="text-2xl font-semibold mb-4">The Engine of the Quad</h3>
+                            <p class="text-gray-600">The India-Japan partnership is not just bilateral; it's the engine powering the multilateral vision of the Quadrilateral Security Dialogue (Quad). By building tangible "public goods" like resilient supply chains and secure digital infrastructure, it provides the on-the-ground implementation of the Quad's strategic goals, creating a stable, rules-based order to balance regional influences.</p>
+                        </div>
+                        <div class="flex items-center justify-center p-4">
+                            <div class="relative flex items-center justify-center w-64 h-64">
+                                <div class="absolute border-2 border-dashed border-[#4A90E2] rounded-full w-full h-full animate-spin-slow"></div>
+                                <div class="absolute border-2 border-dashed border-[#4A90E2] rounded-full w-48 h-48 animate-spin-slow-reverse"></div>
+                                <div class="bg-[#3B5998] text-white rounded-full w-32 h-32 flex flex-col items-center justify-center text-center shadow-lg">
+                                    <div class="font-bold">India-Japan</div>
+                                    <div class="text-sm">Engine</div>
+                                </div>
+                                <div class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-4 bg-white px-2 rounded font-medium text-sm">US</div>
+                                <div class="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-4 bg-white px-2 rounded font-medium text-sm">Australia</div>
+                                <div class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-4 bg-white px-2 rounded font-medium text-sm">Indo-Pacific</div>
+                                <div class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-4 bg-white px-2 rounded font-medium text-sm">Quad</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="bg-white mt-24 border-t">
+        <div class="container mx-auto px-6 py-8 text-center text-gray-600">
+            <p>&copy; 2025 India-Japan Partnership Analysis. All data sourced from the joint summit report.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const fdiData = {
+                labels: ['2008', '2024'],
+                datasets: [{
+                    label: 'FDI to India (USD Billion)',
+                    data: [5.6, 5.3],
+                    backgroundColor: '#E8795F',
+                    borderColor: '#E8795F',
+                    borderWidth: 1
+                }, {
+                    label: 'FDI to ASEAN (USD Billion)',
+                    data: [6.3, 28.7],
+                    backgroundColor: '#3B5998',
+                    borderColor: '#3B5998',
+                    borderWidth: 1
+                }]
+            };
+
+            const fdiConfig = {
+                type: 'bar',
+                data: fdiData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'top' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: $${context.raw} Billion`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'USD Billions' }
+                        }
+                    }
+                }
+            };
+
+            const fdiCtx = document.getElementById('fdiChart').getContext('2d');
+            new Chart(fdiCtx, fdiConfig);
+
+            const hrData = {
+                labels: ['Skilled Indian Professionals to Japan', 'Other Personnel Exchanges'],
+                datasets: [{
+                    label: 'Personnel Exchange',
+                    data: [50000, 450000],
+                    backgroundColor: ['#E8795F', '#4A90E2'],
+                    hoverOffset: 4
+                }]
+            };
+
+            const hrConfig = {
+                type: 'doughnut',
+                data: hrData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom' },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed !== null) {
+                                        label += new Intl.NumberFormat('en-IN').format(context.parsed);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            const hrCtx = document.getElementById('hrChart').getContext('2d');
+            new Chart(hrCtx, hrConfig);
+
+            const counter = document.querySelector('[data-target]');
+            const animateCounter = (el) => {
+                const target = +el.getAttribute('data-target');
+                let count = 0;
+                const duration = 1500;
+                const stepTime = Math.abs(Math.floor(duration / target));
+
+                const timer = setInterval(() => {
+                    count += 1;
+                    el.innerText = count;
+                    if (count === target) {
+                        clearInterval(timer);
+                    }
+                }, stepTime);
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.7 });
+            
+            if(counter) {
+                observer.observe(counter);
+            }
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('section[id]');
+            
+            window.addEventListener('scroll', () => {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 120) {
+                        current = section.getAttribute('id');
+                    }
+                });
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+        });
+
+        function switchTab(tabName) {
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.add('hidden'));
+            
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(tabName + 'Content').classList.remove('hidden');
+            event.currentTarget.classList.add('active');
+        }
+    </script>
+</body>
+</html>
